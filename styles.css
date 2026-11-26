@@ -23,6 +23,9 @@
   --logo-amber: #F2A20C;
   --logo-core: #FFFFFF;
   --focus: #A84E08;
+  /* Hero banner art, light (Rev_07) */
+  --art-outer: #555B62;
+  --art-mid: #3F7FB8;
 
   --brand-font: "Space Grotesk", system-ui, sans-serif;
   --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -47,6 +50,9 @@
     --logo-blue: #7FB3E0;
     --logo-core: #14171C;
     --focus: #FBBF24;
+    /* Hero banner art, dark */
+    --art-outer: #E8EAED;
+    --art-mid: #7FB3E0;
   }
 }
 
@@ -89,6 +95,12 @@ a:hover { color: var(--accent-hover); }
   backdrop-filter: saturate(1.4) blur(8px);
   border-bottom: 1px solid var(--border);
 }
+/* Thin amber line along the bottom of the navigation bar, fading out toward both ends. */
+.site-header::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent) 30%, var(--accent) 55%, transparent);
+  opacity: .8; pointer-events: none;
+}
 .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4rem; }
 .brand { display: inline-flex; align-items: center; gap: .65rem; color: var(--text); text-decoration: none; }
 .brand:hover { color: var(--text); }
@@ -116,7 +128,7 @@ nav a:hover { color: var(--text); }
 nav .nav-cta { color: var(--accent); }
 /* Phones: brand on the first row, all four links in a compact second row. No JS. */
 @media (max-width: 760px) {
-  .site-header { position: static; }
+  .site-header { position: relative; }
   .header-inner { flex-wrap: wrap; row-gap: 0; padding-top: .7rem; padding-bottom: .5rem; min-height: 0; }
   nav { width: 100%; }
   nav ul { flex-wrap: wrap; gap: .25rem 1.1rem; }
@@ -135,16 +147,38 @@ nav .nav-cta { color: var(--accent); }
 
 /* Hero */
 .hero { padding: clamp(4.5rem, 12vw, 9rem) 0 clamp(4rem, 10vw, 7rem); position: relative; overflow: hidden; }
-/* Decorative "crossing" motif: two thin lines over two soft bands, crossing at a shallow angle. */
-.hero-motif {
-  position: absolute; inset: 0; width: 100%; height: 100%;
-  color: var(--accent); pointer-events: none;
+/* Banner art (LinkedIn banner motif): three strands into the amber hub, output line to the right edge.
+   Desktop: right of the hero paragraph, same row; phones: a small strip below the buttons. Decorative only. */
+.hero-grid { display: grid; grid-template-columns: auto 1fr; column-gap: 3rem; }
+.hero-grid > * { grid-column: 1 / -1; }
+.hero-grid > .lede { grid-column: 1; }
+.hero-grid > .hero-art { grid-column: 2; position: relative; min-width: 0; }
+.hero-art svg {
+  position: absolute; left: 0; top: -1.25rem;
+  width: calc(100% + max(0px, (100vw - var(--wrap)) / 2) + 1.25rem);   /* runs to the viewport's right edge */
+  height: calc(100% + 2.5rem); overflow: visible; pointer-events: none;
 }
-.hero-motif path { fill: none; stroke: url(#fade); vector-effect: non-scaling-stroke; }
-.hero-motif .band { stroke-width: 34px; opacity: .07; }
-.hero-motif .line { stroke-width: 1.5px; opacity: .45; }
+.hero-art path { fill: none; stroke-width: 4px; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.hero-art .ha-line { stroke-width: 5px; }
+.hero-art .ha-hub { fill: var(--logo-amber); }
+.hero-art .ha-core { fill: var(--logo-core); }
+.hero-art .ha-o0 { stop-color: var(--art-outer); stop-opacity: 0; }
+.hero-art .ha-o1 { stop-color: var(--art-outer); stop-opacity: .6; }
+.hero-art .ha-m0 { stop-color: var(--art-mid); stop-opacity: 0; }
+.hero-art .ha-m1 { stop-color: var(--art-mid); stop-opacity: .95; }
+.hero-art .ha-a0 { stop-color: var(--logo-amber); stop-opacity: 1; }
+.hero-art .ha-a1 { stop-color: var(--logo-amber); stop-opacity: 0; }
+@media (max-width: 899px) {
+  .hero-grid { grid-template-columns: 1fr; }
+  .hero-grid > .lede, .hero-grid > .hero-art { grid-column: 1; }
+  .hero-grid > .hero-art { order: 1; height: 80px; margin-top: 1.75rem; }
+  .hero-grid > .mission { order: 2; }
+  .hero-art svg { top: 0; width: calc(100% + 1.25rem); height: 100%; }
+  .hero-art path { stroke-width: 2px; }
+  .hero-art .ha-line { stroke-width: 2.5px; }
+}
 .mission { margin-top: 1.75rem; font-size: .95rem; color: var(--muted); max-width: 60ch; padding-left: .9rem; border-left: 2px solid var(--accent); }
-.hero .wrap { position: relative; z-index: 1; }
+.hero .eyebrow { color: var(--muted); }
 .brand-line { font-size: 1.05rem; color: var(--muted); max-width: 62ch; margin-bottom: 1.75rem; }
 .brand-line-name { font-family: var(--brand-font); font-weight: 600; color: var(--text); }
 .brand-line .accent { white-space: nowrap; }
@@ -195,4 +229,3 @@ nav .nav-cta { color: var(--accent); }
 
 /* 404 */
 .notfound { min-height: 70vh; display: grid; align-content: center; }
-@media (max-width: 760px) { .hero-motif .line { opacity: .3; } .hero-motif .band { opacity: .05; } }

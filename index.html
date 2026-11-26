@@ -55,24 +55,26 @@
   <main id="main">
     <!-- 1. Hero -->
     <section class="hero" aria-labelledby="hero-title">
-      <svg class="hero-motif" viewBox="0 0 1200 600" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false">
-        <defs>
-          <linearGradient id="fade" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1200" y2="0">
-            <stop offset="0" stop-color="currentColor" stop-opacity="0"/>
-            <stop offset=".45" stop-color="currentColor" stop-opacity=".55"/>
-            <stop offset="1" stop-color="currentColor" stop-opacity=".9"/>
-          </linearGradient>
-        </defs>
-        <path class="band" d="M0 520 1200 260"/>
-        <path class="band" d="M0 230 1200 450"/>
-        <path class="line" d="M0 520 1200 260"/>
-        <path class="line" d="M0 230 1200 450"/>
-      </svg>
-      <div class="wrap">
+      <div class="wrap hero-grid">
         <p class="brand-line"><span class="brand-line-name">Xeffective Systems</span> &mdash; pronounced &ldquo;<span class="accent">Cross-Effective</span>&rdquo;: cross every knowledge domain and every stage. Streamlined processes. Effective teams. Effective outcomes.</p>
         <p class="eyebrow">Methodology for chip and SoC teams</p>
         <h1 id="hero-title">Engineers should <span class="accent">engineer.</span></h1>
         <p class="lede">Spec drift and process noise cost chip programs time, budget and re-spins. Xeffective Systems is building the methodology layer that takes process and documentation off engineers, from the first market document to delivery.</p>
+        <div class="hero-art" aria-hidden="true">
+          <svg viewBox="0 0 640 220" preserveAspectRatio="xMaxYMid meet" focusable="false">
+            <defs>
+              <linearGradient id="ha-outer" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="478" y2="0"><stop offset="0" class="ha-o0"/><stop offset="1" class="ha-o1"/></linearGradient>
+              <linearGradient id="ha-mid" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="478" y2="0"><stop offset="0" class="ha-m0"/><stop offset="1" class="ha-m1"/></linearGradient>
+              <linearGradient id="ha-out" gradientUnits="userSpaceOnUse" x1="522" y1="0" x2="640" y2="0"><stop offset="0" class="ha-a0"/><stop offset="1" class="ha-a1"/></linearGradient>
+            </defs>
+            <path class="ha-strand" stroke="url(#ha-outer)" d="M0 14 C260 14 330 110 478 110"/>
+            <path class="ha-strand" stroke="url(#ha-mid)" d="M0 120 C150 98 300 118 478 110"/>
+            <path class="ha-strand" stroke="url(#ha-outer)" d="M0 206 C260 206 330 110 478 110"/>
+            <path class="ha-line" stroke="url(#ha-out)" d="M522 110 H640"/>
+            <circle class="ha-hub" cx="500" cy="110" r="22"/>
+            <circle class="ha-core" cx="500" cy="110" r="8"/>
+          </svg>
+        </div>
         <p class="hero-actions">
           <a class="btn btn-primary" href="#contact">Share your pain points</a>
           <a class="btn btn-ghost" href="#problem">The problem we solve</a>
@@ -159,7 +161,7 @@
 
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <p>&copy; 2026 Xeffective Systems &middot; Texas, USA</p>
+      <p>&copy; 2026 Xeffective Systems LLC &middot; Texas, USA</p>
       <p>This site uses no cookies or tracking.</p>
     </div>
   </footer>
