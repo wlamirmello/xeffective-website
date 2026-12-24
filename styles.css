@@ -178,6 +178,7 @@ nav .nav-cta { color: var(--accent); }
   .hero-art .ha-line { stroke-width: 2.5px; }
 }
 .mission { margin-top: 1.75rem; font-size: .95rem; color: var(--muted); max-width: 60ch; padding-left: .9rem; border-left: 2px solid var(--accent); }
+.section .eyebrow { color: var(--muted); }
 .hero .eyebrow { color: var(--muted); }
 .brand-line { font-size: 1.05rem; color: var(--muted); max-width: 62ch; margin-bottom: 1.75rem; }
 .brand-line-name { font-family: var(--brand-font); font-weight: 600; color: var(--text); }
@@ -220,6 +221,10 @@ nav .nav-cta { color: var(--accent); }
 
 /* Contact */
 .contact .btn { margin-top: .25rem; font-size: 1.05rem; }
+.contact-prompt { font-weight: 600; margin-top: 1.75rem; margin-bottom: .5rem; }
+.contact-questions { margin: 0 0 1rem; padding-left: 1.25rem; max-width: 62ch; }
+.contact-questions li { margin-bottom: .35rem; }
+.contact-note { color: var(--muted); font-size: .95rem; margin-bottom: 1.5rem; }
 
 
 /* Footer */
