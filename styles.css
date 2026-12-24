@@ -9,12 +9,12 @@
 
 :root {
   --bg: #FAFAF9;
-  --bg-alt: #F1F0EC;
+  --bg-alt: #E8EAED;
   --surface: #FFFFFF;
-  --text: #1F2328;
+  --text: #14171C;
   --muted: #555B62;
   --border: #DEDCD6;
-  --accent: #A84E08;        /* 5.3:1 on --bg, 4.9:1 on --bg-alt, 5.6:1 white-on (AA) */
+  --accent: #A84E08;        /* 5.35:1 on --bg, 4.64:1 on --bg-alt, 5.6:1 with white text (AA) */
   --accent-hover: #92400E;
   --on-accent: #FFFFFF;
   /* Logo symbol, "on light" version */
@@ -39,10 +39,10 @@
     --bg: #14171C;            /* brand ink */
     --bg-alt: #1A1E23;
     --surface: #21262C;
-    --text: #E8E6E3;
+    --text: #E8EAED;
     --muted: #A7ADB4;
     --border: #2D3238;
-    --accent: #F59E0B;
+    --accent: #F2A20C;
     --accent-hover: #FBBF24;
     --on-accent: #14171C;
     /* Logo symbol, "on dark" version */
